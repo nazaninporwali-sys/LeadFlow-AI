@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadFlow AI — Support workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">L</span><span>LeadFlow <b>AI</b></span></div>
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav active" href="/">▦ &nbsp; Overview</a>
+      <a class="nav" href="#inbox">▤ &nbsp; Conversations</a>
+      <div class="sidebar-note">
+        <span class="online-dot"></span>
+        Local demo workspace
+        <small>No paid API required</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">CUSTOMER OPERATIONS</p><h1>Support overview</h1></div>
+        <div class="avatar">NP</div>
+      </header>
+
+      <section class="welcome">
+        <div><p class="eyebrow light">LEADFLOW AI WORKSPACE</p>
+          <h2>Every conversation,<br>under control.</h2>
+          <p>Try the support assistant. Messages are saved locally in SQLite.</p>
+        </div>
+        <div class="welcome-symbol">✳</div>
+      </section>
+
+      <section class="stats">
+        <article class="stat"><span>Total conversations</span><strong>{{ total }}</strong><small>Latest 100 records</small></article>
+        <article class="stat"><span>Needs human review</span><strong>{{ needs_human }}</strong><small>Escalated or uncertain</small></article>
+        <article class="stat"><span>Assistant mode</span><strong class="mode">Rule-based</strong><small>Free local prototype</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel composer">
+          <div class="panel-heading"><div><p class="eyebrow">LIVE DEMO</p><h3>Test the assistant</h3></div><span class="pill">● Online</span></div>
+          <form action="/chat" method="post">
+            <label for="customer_name">Customer name</label>
+            <input id="customer_name" name="customer_name" placeholder="e.g. Alex Morgan" required maxlength="80">
+            <label for="customer_email">Email <span>(optional)</span></label>
+            <input id="customer_email" name="customer_email" type="email" placeholder="alex@example.com" maxlength="160">
+            <label for="message">Customer message</label>
+            <textarea id="message" name="message" placeholder="Ask about pricing, shipping, returns, or request a human..." required maxlength="2000"></textarea>
+            <button type="submit">Send message <span>→</span></button>
+          </form>
+          <p class="hint">Try: “What is your pricing?” or “I need a human agent.”</p>
+        </article>
+
+        <article class="panel" id="inbox">
+          <div class="panel-heading"><div><p class="eyebrow">INBOX</p><h3>Recent conversations</h3></div><span class="count">{{ total }} total</span></div>
+          {% if conversations %}
+            <div class="conversation-list">
+              {% for item in conversations %}
+              <div class="conversation">
+                <div class="person"><span class="person-avatar">{{ item.customer_name[:1]|upper }}</span><div><b>{{ item.customer_name }}</b><small>{{ item.created_at }}</small></div></div>
+                <p class="message"><b>Customer:</b> {{ item.message }}</p>
+                <p class="reply"><b>Assistant:</b> {{ item.response }}</p>
+                <span class="status {{ item.status }}">{{ "Human review" if item.status == "needs_human" else "Bot replied" }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="empty"><div>✳</div><b>No conversations yet</b><p>Send a test message to see the assistant in action.</p></div>
+          {% endif %}
+        </article>
+      </section>
+      <footer>LeadFlow AI · Portfolio prototype · Built with Python & FastAPI</footer>
+    </main>
+  </div>
+</body>
+</html>
